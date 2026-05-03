@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  />
+
+  <meta
+    name="description"
+    content="Puntos Directivos Ciegos es una aplicación web de entrenamiento ejecutivo para detectar y reducir sesgos cognitivos en la toma de decisiones empresariales."
+  />
+
+  <meta
+    name="theme-color"
+    content="#0f172a"
+  />
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      script-src 'self';
+      style-src 'self';
+      img-src 'self' data:;
+      font-src 'self';
+      connect-src 'self';
+      object-src 'none';
+      base-uri 'self';
+      form-action 'self';
+      frame-ancestors 'none';
+      upgrade-insecure-requests;
+    "
+  />
+
+  <meta
+    http-equiv="X-Content-Type-Options"
+    content="nosniff"
+  />
+
+  <meta
+    name="referrer"
+    content="strict-origin-when-cross-origin"
+  />
+
+  <title>Puntos Directivos Ciegos</title>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+
+  <script type="module" src="./js/app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content">
+    Saltar al contenido principal
+  </a>
+
+  <div class="app-shell">
+    <header class="site-header" aria-label="Encabezado principal">
+      <nav class="top-nav" aria-label="Navegación superior">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            PDC
+          </div>
+
+          <div class="brand-copy">
+            <span class="brand-title">
+              Puntos Directivos Ciegos
+            </span>
+            <span class="brand-subtitle">
+              Entrenamiento ejecutivo basado en sesgos cognitivos
+            </span>
+          </div>
+        </div>
+
+        <div class="top-nav-actions" aria-label="Acciones principales">
+          <button
+            class="button button-ghost"
+            id="themeToggleButton"
+            type="button"
+            aria-label="Cambiar tema visual"
+          >
+            Tema
+          </button>
+
+          <button
+            class="button button-primary"
+            id="resetProgressButton"
+            type="button"
+          >
+            Reiniciar progreso
+          </button>
+        </div>
+      </nav>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow">
+            Laboratorio de percepción estratégica
+          </p>
+
+          <h1 id="hero-title">
+            Entrena decisiones directivas contra puntos ciegos cognitivos.
+          </h1>
+
+          <p class="hero-description">
+            Una aplicación web modular para evaluar cómo los líderes interpretan
+            señales del entorno, priorizan evidencia, gestionan incertidumbre y
+            reducen sesgos en decisiones empresariales complejas.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#training-panel">
+              Comenzar entrenamiento
+            </a>
+
+            <a class="button button-secondary" href="#methodology">
+              Ver metodología
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Resumen ejecutivo">
+          <div class="hero-card-header">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Sistema inicial activo</span>
+          </div>
+
+          <dl class="hero-metrics">
+            <div>
+              <dt>Módulos disponibles</dt>
+              <dd id="availableModulesMetric">2</dd>
+            </div>
+
+            <div>
+              <dt>Enfoque</dt>
+              <dd>Alta dirección</dd>
+            </div>
+
+            <div>
+              <dt>Tipo</dt>
+              <dd>Evaluación práctica</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+    </header>
+
+    <main id="main-content" class="main-layout">
+      <aside class="sidebar" aria-label="Panel de módulos">
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <p class="section-kicker">Módulos</p>
+            <h2>Biblioteca inicial</h2>
+          </div>
+
+          <div
+            id="moduleNavigation"
+            class="module-navigation"
+            role="list"
+            aria-label="Lista de puntos ciegos cognitivos"
+          ></div>
+        </section>
+
+        <section class="sidebar-section progress-panel" aria-labelledby="progress-title">
+          <div class="section-heading">
+            <p class="section-kicker">Progreso</p>
+            <h2 id="progress-title">Indicadores</h2>
+          </div>
+
+          <dl class="progress-metrics">
+            <div>
+              <dt>Módulo activo</dt>
+              <dd id="activeModuleMetric">—</dd>
+            </div>
+
+            <div>
+              <dt>Ejercicios completados</dt>
+              <dd id="completedMetric">0/0</dd>
+            </div>
+
+            <div>
+              <dt>Riesgo promedio</dt>
+              <dd id="averageRiskMetric">Sin datos</dd>
+            </div>
+          </dl>
+
+          <div
+            class="progress-bar"
+            role="progressbar"
+            aria-label="Progreso general del entrenamiento"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <span id="progressBarFill"></span>
+          </div>
+        </section>
+      </aside>
+
+      <section
+        id="training-panel"
+        class="training-panel"
+        aria-live="polite"
+        aria-labelledby="moduleTitle"
+      >
+        <div id="moduleContainer" class="module-container">
+          <noscript>
+            <div class="notice notice-warning">
+              Esta aplicación necesita JavaScript activado para ejecutar los
+              ejercicios interactivos.
+            </div>
+          </noscript>
+        </div>
+      </section>
+    </main>
+
+    <section
+      id="methodology"
+      class="methodology-section"
+      aria-labelledby="methodology-title"
+    >
+      <div class="section-heading center">
+        <p class="section-kicker">Metodología</p>
+        <h2 id="methodology-title">
+          Cómo se evalúa cada punto ciego
+        </h2>
+      </div>
+
+      <div class="methodology-grid">
+        <article class="method-card">
+          <h3>1. Escenario directivo</h3>
+          <p>
+            Cada módulo presenta una situación empresarial realista, diseñada
+            para activar un sesgo específico en decisiones de estrategia,
+            innovación, mercado, talento o inversión.
+          </p>
+        </article>
+
+        <article class="method-card">
+          <h3>2. Decisión observable</h3>
+          <p>
+            El usuario debe elegir evidencia, estimar resultados, justificar
+            supuestos o priorizar acciones. La evaluación se basa en conducta,
+            no solo en teoría.
+          </p>
+        </article>
+
+        <article class="method-card">
+          <h3>3. Retroalimentación accionable</h3>
+          <p>
+            El sistema devuelve señales de riesgo cognitivo y recomendaciones
+            prácticas para mejorar percepción del entorno y calidad decisional.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>
+        Puntos Directivos Ciegos — Prototipo modular para entrenamiento ejecutivo.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
