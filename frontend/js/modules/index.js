@@ -29,6 +29,7 @@ import { sesgoProyeccionModule } from "./sesgo-proyeccion.js";
 import { sesgoNormalidadModule } from "./sesgo-normalidad.js";
 import { sesgoOmisionModule } from "./sesgo-omision.js";
 import { efectoDotacionModule } from "./efecto-dotacion.js";
+import { efectoDunningKrugerModule } from "./efecto-dunning-kruger.js";
 
 export const modules = Object.freeze([
   sesgoConfirmacionModule,
@@ -61,7 +62,8 @@ export const modules = Object.freeze([
   sesgoProyeccionModule,
   sesgoNormalidadModule,
   sesgoOmisionModule, 
-  efectoDotacionModule
+  efectoDotacionModule,
+  efectoDunningKrugerModule
 ].sort((a, b) => a.order - b.order));
 
 export function getModuleById(moduleId) {
