@@ -1,9 +1,8 @@
 {
-  "projects": [
+  "rewrites": [
     {
-      "src": "frontend/",
-      "buildCommand": "npm run build",
-      "outputDirectory": "dist"
+      "source": "/(.*)",
+      "destination": "/frontend/$1"
     }
   ]
 }
